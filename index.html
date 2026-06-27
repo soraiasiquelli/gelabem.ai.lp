@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8"/>
+<script>
+  const token = localStorage.getItem('token');
+  if (token) window.location.replace('https://app.gelabem.com.br');
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Gelabem AI — IA que organiza sua geladeira e gera receitas</title>
+<meta name="description" content="Tire uma foto da sua geladeira e receba receitas personalizadas, lista de compras e alertas de validade com inteligência artificial. Experimente grátis agora, sem cadastro."/>
+<meta name="keywords" content="organizar geladeira, receitas com ingredientes da geladeira, lista de compras inteligente, inteligência artificial culinária, app geladeira, evitar desperdício comida"/>
+<meta name="robots" content="index, follow"/>
+<meta name="author" content="Gelabem AI"/>
+<link rel="canonical" href="https://gelabem.com.br"/>
+<meta property="og:type" content="website"/>
+<meta property="og:url" content="https://gelabem.com.br"/>
+<meta property="og:title" content="Gelabem AI — IA que organiza sua geladeira e gera receitas"/>
+<meta property="og:description" content="Tire uma foto da geladeira e receba receitas personalizadas, lista de compras e alertas de validade com IA. Sem cadastro obrigatório."/>
+<meta property="og:image" content="https://gelabem.com.br/og-image.jpg"/>
+<meta property="og:locale" content="pt_BR"/>
+<meta property="og:site_name" content="Gelabem AI"/>
+<meta name="twitter:card" content="summary_large_image"/>
+<meta name="twitter:title" content="Gelabem AI — IA que organiza sua geladeira"/>
+<meta name="twitter:description" content="Foto da geladeira, receitas e lista de compras com IA. Experimente grátis."/>
+<meta name="twitter:image" content="https://gelabem.com.br/og-image.jpg"/>
+<link rel="icon" type="image/x-icon" href="/favicon.ico"/>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Gelabem AI",
+  "url": "https://gelabem.com.br",
+  "description": "Inteligência artificial que analisa sua geladeira por foto e gera receitas personalizadas, lista de compras e alertas de validade.",
+  "applicationCategory": "LifestyleApplication",
+  "operatingSystem": "Web",
+  "inLanguage": "pt-BR",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "BRL" }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "O Gelabem precisa de cadastro para usar?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Nao. Voce pode enviar uma foto da geladeira e receber a analise gratuitamente, sem criar conta. O cadastro e necessario apenas para salvar receitas, historico e alertas de validade." }
+    },
+    {
+      "@type": "Question",
+      "name": "Como o Gelabem reconhece os ingredientes da geladeira?",
+      "acceptedAnswer": { "@type": "Answer", "text": "O Gelabem usa visao computacional com inteligencia artificial para identificar automaticamente os alimentos visiveis na foto da geladeira." }
+    },
+    {
+      "@type": "Question",
+      "name": "O Gelabem funciona no celular?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Sim. O Gelabem e um aplicativo web que funciona direto no navegador do celular, sem precisar instalar nada." }
+    }
+  ]
+}
+</script>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --dark: #0a0f1e;
+  --dark2: #0d1428;
+  --dark3: #111827;
+  --accent: #3b82f6;
+  --accent2: #60a5fa;
+  --glass: rgba(255,255,255,0.06);
+  --glass-border: rgba(255,255,255,0.1);
+  --text: #f0f4ff;
+  --text-mid: #94a3b8;
+  --text-soft: #64748b;
+  --green: #10b981;
+  --purple: #8b5cf6;
+}
+
+body {
+  font-family: -apple-system, 'Inter', sans-serif;
+  background: var(--dark);
+  color: var(--text);
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+.bg-gradient {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  pointer-events: none;
+  z-index: 0;
+  background:
+    radial-gradient(ellipse at 20% 20%, rgba(59,130,246,0.08) 0%, transparent 60%),
+    radial-gradient(ellipse at 80% 80%, rgba(139,92,246,0.06) 0%, transparent 60%);
+}
+
+/* NAV */
+nav {
+  position: sticky; top: 0; z-index: 100;
+  backdrop-filter: blur(20px);
+  background: rgba(10,15,30,0.85);
+  border-bottom: 1px solid var(--glass-border);
+  padding: 1rem 2rem;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.nav-logo {
+  display: flex; align-items: center; gap: 10px;
+  font-weight: 800; font-size: 18px; color: var(--text);
+  text-decoration: none; letter-spacing: -0.02em;
+}
+.logo-icon {
+  width: 32px; height: 32px;
+  background: linear-gradient(135deg, var(--accent), var(--purple));
+  border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 16px;
+}
+.nav-links { display: flex; gap: 1.5rem; align-items: center; }
+.nav-links a { text-decoration: none; color: #aaa; font-size: 13px; }
+.nav-links a:hover { color: white; }
+.btn-nav {
+  background: var(--accent); color: white; border: none;
+  padding: 8px 18px; border-radius: 8px;
+  font-size: 13px; font-weight: 600; cursor: pointer;
+}
+.btn-nav:hover { background: #2563eb; }
+
+/* HERO */
+.hero {
+  position: relative; z-index: 1;
+  padding: 5rem 2rem 3rem;
+  text-align: center;
+  max-width: 720px; margin: 0 auto;
+}
+.hero-badge {
+  display: inline-flex; align-items: center; gap: 6px;
+  background: rgba(59,130,246,0.12);
+  border: 1px solid rgba(59,130,246,0.25);
+  color: var(--accent2);
+  font-size: 12px; font-weight: 600;
+  padding: 5px 14px; border-radius: 20px;
+  margin-bottom: 1.5rem;
+  letter-spacing: 0.05em; text-transform: uppercase;
+}
+.badge-dot {
+  width: 6px; height: 6px;
+  background: var(--green); border-radius: 50%;
+  animation: blink 2s infinite;
+}
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.3; }
+}
+.hero h1 {
+  font-size: clamp(2rem, 5vw, 3.2rem);
+  font-weight: 800; line-height: 1.15;
+  letter-spacing: -0.03em; margin-bottom: 1.2rem;
+}
+.grad {
+  background: linear-gradient(135deg, var(--accent2), var(--purple));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.hero p {
+  font-size: 1.05rem; color: var(--text-mid);
+  max-width: 520px; margin: 0 auto 2.5rem;
+}
+.hero-actions { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+.btn-primary {
+  background: linear-gradient(135deg, var(--accent), #2563eb);
+  color: white; border: none;
+  padding: 14px 28px; border-radius: 10px;
+  font-size: 15px; font-weight: 700; cursor: pointer;
+  box-shadow: 0 0 30px rgba(59,130,246,0.3);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.btn-primary:hover { transform: translateY(-1px); box-shadow: 0 0 40px rgba(59,130,246,0.4); }
+.btn-ghost {
+  background: var(--glass); color: var(--text);
+  border: 1px solid var(--glass-border);
+  padding: 14px 28px; border-radius: 10px;
+  font-size: 15px; font-weight: 500; cursor: pointer;
+  backdrop-filter: blur(10px);
+  transition: border-color 0.2s, color 0.2s;
+}
+.btn-ghost:hover { border-color: var(--accent); color: var(--accent2); }
+
+/* DEMO */
+.demo-section {
+  position: relative; z-index: 1;
+  padding: 1rem 2rem 4rem;
+  max-width: 700px; margin: 0 auto;
+}
+.demo-label {
+  text-align: center; font-size: 11px; color: var(--text-soft);
+  letter-spacing: 0.1em; text-transform: uppercase;
+  margin-bottom: 1.2rem;
+}
+.demo-card {
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
+  border-radius: 20px; padding: 2rem;
+  backdrop-filter: blur(20px);
+}
+.demo-card-title { font-size: 16px; font-weight: 700; margin-bottom: 4px; }
+.demo-card-sub { font-size: 13px; color: var(--text-mid); margin-bottom: 1.5rem; }
+
+.upload-area {
+  border: 2px dashed rgba(59,130,246,0.35);
+  border-radius: 14px; padding: 2.5rem 1rem;
+  text-align: center; cursor: pointer;
+  background: rgba(59,130,246,0.03);
+  transition: border-color 0.2s, background 0.2s;
+  position: relative;
+}
+.upload-area:hover, .upload-area.drag {
+  border-color: var(--accent);
+  background: rgba(59,130,246,0.07);
+}
+.upload-emoji { font-size: 2.5rem; margin-bottom: 0.8rem; }
+.upload-text { font-size: 14px; color: var(--text-mid); margin-bottom: 4px; }
+.upload-hint { font-size: 12px; color: var(--text-soft); }
+.upload-input {
+  position: absolute; inset: 0; opacity: 0;
+  cursor: pointer; width: 100%; height: 100%;
+}
+
+.img-preview {
+  width: 100%; max-height: 240px; object-fit: cover;
+  border-radius: 10px; margin-bottom: 1rem; display: none;
+}
+
+.btn-analyze {
+  width: 100%; display: none;
+  background: linear-gradient(135deg, var(--accent), #2563eb);
+  color: white; border: none;
+  padding: 13px; border-radius: 10px;
+  font-size: 15px; font-weight: 700; cursor: pointer;
+  margin-top: 0.5rem;
+  transition: transform 0.2s;
+}
+.btn-analyze:hover:not(:disabled) { transform: translateY(-1px); }
+.btn-analyze:disabled { opacity: 0.6; cursor: not-allowed; }
+
+.loading-msg {
+  display: none; text-align: center;
+  padding: 1.5rem; color: var(--text-mid); font-size: 13px;
+}
+
+.error-msg {
+  display: none; color: #f87171;
+  font-size: 12px; text-align: center; margin-top: 0.8rem;
+}
+
+/* RESULTADO */
+.result-area { display: none; margin-top: 1.5rem; }
+
+.result-block {
+  border-radius: 12px; padding: 1.2rem; margin-bottom: 0.8rem;
+}
+.result-block.green {
+  background: rgba(16,185,129,0.07);
+  border: 1px solid rgba(16,185,129,0.25);
+}
+.result-block.blue {
+  background: rgba(59,130,246,0.07);
+  border: 1px solid rgba(59,130,246,0.25);
+}
+.result-block.purple {
+  background: rgba(139,92,246,0.07);
+  border: 1px solid rgba(139,92,246,0.25);
+}
+.result-block-title {
+  font-size: 13px; font-weight: 700; color: var(--text);
+  margin-bottom: 6px;
+}
+.result-block-body {
+  font-size: 13px; color: var(--text-mid);
+  line-height: 1.6; white-space: pre-wrap;
+}
+
+.cta-cadastro {
+  background: linear-gradient(135deg, rgba(59,130,246,0.12), rgba(139,92,246,0.12));
+  border: 1px solid rgba(59,130,246,0.3);
+  border-radius: 12px; padding: 1.2rem;
+  text-align: center; margin-top: 0.8rem;
+}
+.cta-cadastro h3 { font-size: 15px; font-weight: 700; margin-bottom: 4px; }
+.cta-cadastro p { font-size: 12px; color: var(--text-mid); margin-bottom: 0.8rem; }
+.btn-cadastro {
+  background: linear-gradient(135deg, var(--accent), var(--purple));
+  color: white; border: none;
+  padding: 10px 24px; border-radius: 8px;
+  font-size: 13px; font-weight: 700; cursor: pointer;
+}
+
+/* FEATURES */
+.features {
+  position: relative; z-index: 1;
+  padding: 4rem 2rem;
+  max-width: 900px; margin: 0 auto;
+}
+.section-header { text-align: center; margin-bottom: 2.5rem; }
+.section-header h2 {
+  font-size: 1.7rem; font-weight: 800;
+  letter-spacing: -0.02em; margin-bottom: 0.5rem;
+}
+.section-header p { color: var(--text-mid); font-size: 0.95rem; }
+
+.features-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1.2rem;
+}
+.feat-card {
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
+  border-radius: 16px; padding: 1.5rem;
+  backdrop-filter: blur(10px);
+  transition: border-color 0.2s;
+}
+.feat-card:hover { border-color: rgba(59,130,246,0.35); }
+.feat-emoji { font-size: 1.8rem; margin-bottom: 0.8rem; }
+.feat-card h3 { font-size: 14px; font-weight: 700; margin-bottom: 5px; }
+.feat-card p { font-size: 13px; color: var(--text-mid); line-height: 1.5; }
+
+/* HOW */
+.how {
+  position: relative; z-index: 1;
+  background: rgba(255,255,255,0.02);
+  border-top: 1px solid var(--glass-border);
+  border-bottom: 1px solid var(--glass-border);
+  padding: 4rem 2rem;
+}
+.how-inner { max-width: 640px; margin: 0 auto; }
+.steps { margin-top: 2rem; display: flex; flex-direction: column; gap: 1.5rem; }
+.step { display: flex; gap: 1.2rem; align-items: flex-start; }
+.step-num {
+  width: 34px; height: 34px; flex-shrink: 0;
+  background: linear-gradient(135deg, var(--accent), var(--purple));
+  color: white; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 800; font-size: 13px;
+}
+.step h3 { font-size: 15px; font-weight: 700; margin-bottom: 3px; }
+.step p { font-size: 13px; color: var(--text-mid); }
+
+/* FAQ */
+.faq {
+  position: relative; z-index: 1;
+  padding: 4rem 2rem;
+  max-width: 680px; margin: 0 auto;
+}
+.faq-item {
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
+  border-radius: 12px; padding: 1.1rem 1.3rem;
+  margin-bottom: 0.7rem; cursor: pointer;
+}
+.faq-q {
+  font-size: 14px; font-weight: 600;
+  display: flex; justify-content: space-between; align-items: center; gap: 1rem;
+}
+.faq-arrow { color: var(--accent2); font-size: 11px; transition: transform 0.2s; }
+.faq-a { font-size: 13px; color: var(--text-mid); margin-top: 0.7rem; display: none; line-height: 1.6; }
+.faq-item.open .faq-a { display: block; }
+.faq-item.open .faq-arrow { transform: rotate(180deg); }
+
+/* CTA FINAL */
+.cta-final {
+  position: relative; z-index: 1;
+  padding: 5rem 2rem; text-align: center;
+}
+.cta-final h2 {
+  font-size: 2rem; font-weight: 800;
+  letter-spacing: -0.02em; margin-bottom: 0.8rem;
+}
+.cta-final p { color: var(--text-mid); margin-bottom: 2rem; }
+
+footer {
+  position: relative; z-index: 1;
+  border-top: 1px solid var(--glass-border);
+  padding: 1.5rem 2rem; text-align: center;
+}
+footer p { font-size: 12px; color: var(--text-soft); }
+</style>
+</head>
+<body>
+<div class="bg-gradient"></div>
+
+<nav aria-label="Navegação principal">
+  <a href="/" class="nav-logo">
+    <div class="logo-icon">🧊</div>
+    Gelabem AI
+  </a>
+  <div class="nav-links">
+    <a href="#funcionalidades">Funcionalidades</a>
+    <a href="#como-funciona">Como funciona</a>
+    <button class="btn-nav" onclick="scrollToDemo()">Experimentar grátis</button>
+  </div>
+</nav>
+
+<main>
+  <section class="hero" aria-label="Apresentação do Gelabem AI">
+    <div class="hero-badge"><div class="badge-dot"></div>Inteligência Artificial</div>
+    <h1>Sua geladeira tem ingredientes.<br>A <span class="grad">IA sabe o que fazer</span> com eles.</h1>
+    <p>Tire uma foto da sua geladeira e receba receitas personalizadas, lista de compras e alertas de validade — tudo com inteligência artificial, sem precisar digitar nada.</p>
+    <div class="hero-actions">
+      <button class="btn-primary" onclick="scrollToDemo()">📸 Experimentar uma foto</button>
+      <button class="btn-ghost" onclick="window.location.href='https://app.gelabem.com.br/cadastro'">Criar conta grátis →</button>
+    </div>
+    <p style="margin-top:1rem;font-size:12px;color:var(--text-soft);">Sem cartão de crédito · Grátis para começar</p>
+  </section>
+
+  <section class="demo-section" id="demo" aria-label="Demonstração gratuita">
+    <div class="demo-label">Experimente agora — sem cadastro</div>
+    <div class="demo-card">
+      <div class="demo-card-title">📸 Mande uma foto da sua geladeira</div>
+      <div class="demo-card-sub">A IA identifica os ingredientes e sugere receitas e lista de compras na hora.</div>
+
+      <div class="upload-area" id="uploadArea">
+        <div class="upload-emoji">🧊</div>
+        <div class="upload-text">Clique para enviar ou arraste uma foto</div>
+        <div class="upload-hint">JPG, PNG ou WEBP</div>
+        <input type="file" class="upload-input" id="fileInput" accept="image/*"/>
+      </div>
+
+      <img class="img-preview" id="imgPreview" alt="Foto da geladeira para análise"/>
+      <div class="error-msg" id="errorMsg"></div>
+      <button class="btn-analyze" id="btnAnalyze" onclick="analyzeImage()">✨ Analisar com IA</button>
+      <div class="loading-msg" id="loadingMsg">Analisando sua geladeira com IA...</div>
+
+      <div class="result-area" id="resultArea">
+        <div class="result-block green">
+          <div class="result-block-title">🥦 Ingredientes identificados</div>
+          <div class="result-block-body" id="txtIngredientes"></div>
+        </div>
+        <div class="result-block blue">
+          <div class="result-block-title">👨‍🍳 Receitas sugeridas</div>
+          <div class="result-block-body" id="txtReceitas"></div>
+        </div>
+        <div class="result-block purple">
+          <div class="result-block-title">🛒 Lista de compras</div>
+          <div class="result-block-body" id="txtCompras"></div>
+        </div>
+        <div class="cta-cadastro">
+          <h3>Gostou? Salve suas receitas e histórico</h3>
+          <p>Crie uma conta grátis para salvar receitas, acompanhar validades e muito mais.</p>
+          <button class="btn-cadastro" onclick="window.location.href='https://app.gelabem.com.br/cadastro'">Criar conta grátis →</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="features" id="funcionalidades" aria-label="Funcionalidades">
+    <div class="section-header">
+      <h2>Tudo que o Gelabem faz por você</h2>
+      <p>De uma foto saem informações que economizam tempo, dinheiro e comida</p>
+    </div>
+    <div class="features-grid">
+      <article class="feat-card">
+        <div class="feat-emoji">📸</div>
+        <h3>Reconhecimento por foto</h3>
+        <p>Tire uma foto da geladeira e a IA identifica automaticamente todos os ingredientes visíveis.</p>
+      </article>
+      <article class="feat-card">
+        <div class="feat-emoji">👨‍🍳</div>
+        <h3>Receitas personalizadas</h3>
+        <p>Com base no que você tem, a IA sugere receitas completas com passo a passo detalhado.</p>
+      </article>
+      <article class="feat-card">
+        <div class="feat-emoji">🛒</div>
+        <h3>Lista de compras inteligente</h3>
+        <p>O que está faltando para completar as receitas vai direto para sua lista de compras.</p>
+      </article>
+      <article class="feat-card">
+        <div class="feat-emoji">⏰</div>
+        <h3>Alertas de validade</h3>
+        <p>Cadastre os itens com validade e receba alertas antes de perder comida na geladeira.</p>
+      </article>
+    </div>
+  </section>
+
+  <div style="text-align:center;padding:0 2rem 3rem;position:relative;z-index:1;">
+    <div style="background:linear-gradient(135deg,rgba(59,130,246,0.1),rgba(139,92,246,0.1));border:1px solid rgba(59,130,246,0.25);border-radius:16px;padding:2rem;max-width:600px;margin:0 auto;">
+      <p style="font-size:1rem;font-weight:700;color:var(--text);margin-bottom:0.4rem;">Pronto para organizar sua geladeira?</p>
+      <p style="font-size:13px;color:var(--text-mid);margin-bottom:1.2rem;">Crie sua conta e tenha acesso completo: histórico, alertas de validade e receitas salvas.</p>
+      <button class="btn-primary" style="font-size:14px;padding:12px 28px;" onclick="window.location.href='https://app.gelabem.com.br/cadastro'">Criar conta grátis →</button>
+    </div>
+  </div>
+
+
+  <section class="how" id="como-funciona" aria-label="Como funciona">
+    <div class="how-inner">
+      <div class="section-header">
+        <h2>Como funciona</h2>
+        <p>Três passos, menos de dois minutos</p>
+      </div>
+      <ol class="steps">
+        <li class="step">
+          <div class="step-num">1</div>
+          <div>
+            <h3>Tire uma foto da geladeira</h3>
+            <p>Abra o Gelabem, aponte o celular e bata uma foto. Nada de ficar digitando item por item.</p>
+          </div>
+        </li>
+        <li class="step">
+          <div class="step-num">2</div>
+          <div>
+            <h3>A IA analisa e identifica os ingredientes</h3>
+            <p>Em segundos o Gelabem reconhece os alimentos e sugere combinações de receitas.</p>
+          </div>
+        </li>
+        <li class="step">
+          <div class="step-num">3</div>
+          <div>
+            <h3>Cozinhe ou vá às compras</h3>
+            <p>Escolha uma receita para fazer agora ou exporte a lista de compras para o supermercado.</p>
+          </div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="faq" aria-label="Perguntas frequentes">
+    <div class="section-header">
+      <h2>Perguntas frequentes</h2>
+      <p>Tire suas dúvidas sobre o Gelabem</p>
+    </div>
+    <div class="faq-item" onclick="this.classList.toggle('open')">
+      <div class="faq-q">O Gelabem precisa de cadastro para usar? <span class="faq-arrow">▼</span></div>
+      <div class="faq-a">Não. Você pode enviar uma foto da geladeira e receber a análise gratuitamente, sem criar conta. O cadastro é necessário apenas para salvar receitas, histórico e alertas de validade.</div>
+    </div>
+    <div class="faq-item" onclick="this.classList.toggle('open')">
+      <div class="faq-q">Como o Gelabem reconhece os ingredientes? <span class="faq-arrow">▼</span></div>
+      <div class="faq-a">O Gelabem usa visão computacional com inteligência artificial para identificar automaticamente os alimentos visíveis na foto da geladeira.</div>
+    </div>
+    <div class="faq-item" onclick="this.classList.toggle('open')">
+      <div class="faq-q">O Gelabem funciona no celular? <span class="faq-arrow">▼</span></div>
+      <div class="faq-a">Sim. O Gelabem é um aplicativo web que funciona direto no navegador do celular, sem precisar instalar nada.</div>
+    </div>
+    <div class="faq-item" onclick="this.classList.toggle('open')">
+      <div class="faq-q">As receitas são geradas com o que eu tenho na geladeira? <span class="faq-arrow">▼</span></div>
+      <div class="faq-a">Sim. A IA analisa exatamente os ingredientes visíveis na sua geladeira e sugere receitas que você consegue fazer com o que já tem em casa.</div>
+    </div>
+  </section>
+
+  <section class="cta-final" aria-label="Chamada final">
+    <h2>Chega de abrir a geladeira<br>sem saber o que fazer</h2>
+    <p>Experimente grátis agora — sem cartão, sem cadastro obrigatório.</p>
+    <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;">
+      <button class="btn-primary" onclick="window.location.href='https://app.gelabem.com.br/cadastro'">Criar conta grátis →</button>
+      <button class="btn-ghost" onclick="scrollToDemo()">📸 Experimentar antes</button>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p>© 2025 Gelabem AI · Inteligência artificial para organizar sua geladeira e gerar receitas · Todos os direitos reservados</p>
+</footer>
+
+<script>
+const fileInput   = document.getElementById('fileInput');
+const imgPreview  = document.getElementById('imgPreview');
+const btnAnalyze  = document.getElementById('btnAnalyze');
+const uploadArea  = document.getElementById('uploadArea');
+const resultArea  = document.getElementById('resultArea');
+const loadingMsg  = document.getElementById('loadingMsg');
+const errorMsg    = document.getElementById('errorMsg');
+
+const BACKEND_URL = 'https://sorai7099.c44.integrator.host/gelabem/vision-preview';
+
+function scrollToDemo() {
+  document.getElementById('demo').scrollIntoView({ behavior: 'smooth' });
+}
+
+fileInput.addEventListener('change', function(e) {
+  var file = e.target.files[0];
+  if (file) handleFile(file);
+});
+
+uploadArea.addEventListener('dragover', function(e) {
+  e.preventDefault();
+  uploadArea.classList.add('drag');
+});
+uploadArea.addEventListener('dragleave', function() {
+  uploadArea.classList.remove('drag');
+});
+uploadArea.addEventListener('drop', function(e) {
+  e.preventDefault();
+  uploadArea.classList.remove('drag');
+  var file = e.dataTransfer.files[0];
+  if (file) handleFile(file);
+});
+
+function handleFile(file) {
+  var reader = new FileReader();
+  reader.onload = function(e) {
+    imgPreview.src = e.target.result;
+    imgPreview.style.display = 'block';
+    btnAnalyze.style.display = 'block';
+    uploadArea.style.display = 'none';
+    resultArea.style.display = 'none';
+    errorMsg.style.display = 'none';
+    loadingMsg.style.display = 'none';
+  };
+  reader.readAsDataURL(file);
+}
+
+function analyzeImage() {
+  var file = fileInput.files[0];
+  if (!file) return;
+
+  btnAnalyze.disabled = true;
+  btnAnalyze.textContent = 'Analisando...';
+  loadingMsg.style.display = 'block';
+  resultArea.style.display = 'none';
+  errorMsg.style.display = 'none';
+
+  var formData = new FormData();
+  formData.append('image', file);
+
+  fetch(BACKEND_URL, {
+    method: 'POST',
+    body: formData
+  })
+  .then(function(res) {
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    return res.json();
+  })
+  .then(function(data) {
+    loadingMsg.style.display = 'none';
+
+    document.getElementById('txtIngredientes').textContent = data.ingredientes || '';
+    document.getElementById('txtReceitas').textContent     = data.receitas     || '';
+    document.getElementById('txtCompras').textContent      = data.compras      || '';
+
+    resultArea.style.display = 'block';
+  })
+  .catch(function(err) {
+    console.error(err);
+    loadingMsg.style.display = 'none';
+    errorMsg.textContent = 'Erro ao analisar a imagem. Tente novamente.';
+    errorMsg.style.display = 'block';
+  })
+  .finally(function() {
+    btnAnalyze.disabled = false;
+    btnAnalyze.textContent = '✨ Analisar novamente';
+  });
+}
+</script>
+</body>
+</html>
